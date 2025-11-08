@@ -1,0 +1,97 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title> Discount Form  </title>
+
+    <style>
+       *{
+        margin:0;
+        padding:0;
+        font-family: cursive;
+       
+      } 
+body{
+    text-align: center;
+    padding:10%;
+}
+
+h2{
+    color:#4361EE;
+    
+}
+      #name,#phone,#btn{
+
+        width:30%;
+        padding:1%;
+        font-size:12px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        margin-left:30%;
+        margin-right: 30%;
+        margin-top:1%;
+      
+       
+    
+      } 
+
+       #name:focus,#phone:focus{
+
+        box-shadow: 1px 1px 9px gray;
+       }
+      #btn{
+        padding:1.1%;
+        cursor:pointer;
+        color:#fff;
+        background-color: #4895EF;
+        border: none;
+        font-size:11px;
+        
+      }
+     #btn:hover{
+        background-color:#fff;
+        color:#4895EF;
+        box-shadow: 1px 1px 10px #4895EF;
+     }
+
+     p{
+        color: red;
+        font-family: Arial, Helvetica, sans-serif;
+        margin-top: 2%;
+     }
+    </style>
+
+</head>
+
+
+<body>
+
+        <img src="{% static 'images/logo.jpg' %}" alt="My Image" width="300">
+
+    
+
+    <form method="POST">
+     {% csrf_token %}
+     
+     <h2> discount Form</h2>
+     <input id = "name" type = "text"  name = "name" placeholder="Enter Your Name ... " required>
+
+     <input id = "phone" type = "tel" name = "phone" placeholder="Enter Your Phone Number ..." required>
+
+     <input id="btn" type = "submit" placeholder="Get Discount">
+     
+     {% if messages %}
+     {% for msg in messages %}
+     <p> {{msg}} </p>
+     {%endfor%}
+     {%endif%}
+    </form>
+
+
+</body>
+
+</html>
+

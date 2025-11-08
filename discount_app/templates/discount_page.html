@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <title> Discount Page</title>
+       <style>
+         body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            align-items: center;
+            background: linear-gradient(130deg, #00c6ff, #0072ff);
+            color: white;
+            overflow: hidden;
+         }
+
+         h1 {
+         font-size: 2rem;
+         margin-bottom: 50px;
+         }
+         
+         #number_box{
+            
+         font-size: 6rem;
+         font-weight: bold;
+         background: rgba(255, 255, 255, 0.15);
+         padding: 40px 80px;
+         border-radius: 20px;
+         box-shadow: 0 0 20px rgba(255,255,255,0.4);
+         margin-bottom: 40px;
+         transition: transform 0.2s ease;
+            
+         }
+
+          .final {
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ffeb3b;
+            animation: flash 0.8s ease-in-out 2;
+         }
+
+         @keyframes flash {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+         }
+       </style>
+    </head>
+    <body>
+      <h1> {{name}} 's 🎁 Discount </h1>
+       <div id="number_box"> 00% </div>
+       <script>
+         const numberBox = document.getElementById('number_box');
+         const spinSpeed = 60;
+         const spinDuration = Math.random()*2000 + 2000;
+         const interval = setInterval(()=>{
+            const rand = Math.floor(Math.random()*100);
+            numberBox.textContent = rand + "%";
+            numberBox.style.transform = `scale(${1 + Math.random() * 0.1})`;
+
+         },spinSpeed);
+
+         setTimeout(()=>{
+             clearInterval(interval);
+             numberBox.textContent = `{{discount}}` + "% OFF!";
+             numberBox.classList.add("final");
+            numberBox.style.transform = "scale(1.1)";
+         },spinDuration)
+       </script>
+    </body>
+</html>
